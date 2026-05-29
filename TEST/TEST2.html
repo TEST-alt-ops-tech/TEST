@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Ethics Awareness</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #080c10;
+    --surface:   #0e1420;
+    --surface2:  #141c2a;
+    --border:    rgba(255,255,255,0.07);
+    --accent:    #00e5ff;
+    --accent2:   #ff3d71;
+    --accent3:   #ffd060;
+    --text:      #c8d6e8;
+    --text-dim:  #5f7a99;
+    --white:     #eaf2ff;
+    --glow:      0 0 30px rgba(0,229,255,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Animated grid background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Floating orbs ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orb-1 { width:380px; height:380px; background:rgba(0,229,255,0.06); top:-80px; left:-100px; animation-delay:0s; }
+  .orb-2 { width:300px; height:300px; background:rgba(255,61,113,0.06); bottom:10%; right:-80px; animation-delay:-6s; }
+  .orb-3 { width:250px; height:250px; background:rgba(255,208,96,0.05); top:50%; left:50%; animation-delay:-12s; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,40px) scale(1.1); } }
+
+  /* ── All sections above orbs ── */
+  header, section, footer, nav { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--text-dim); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 100px 8% 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    display: inline-block;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  header h1 {
+    font-size: clamp(2.8rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--white);
+    max-width: 780px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  header h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-sub {
+    max-width: 560px;
+    margin-top: 1.8rem;
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+  .btn-primary:hover { background: #33eaff; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,229,255,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-scroll {
+    margin-top: 4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .hero-scroll::before {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    display: block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 100px 8%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    opacity: 0.8;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-desc {
+    max-width: 620px;
+    color: var(--text-dim);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .card {
+    background: var(--surface);
+    padding: 2rem 1.8rem;
+    transition: background 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover { background: var(--surface2); }
+  .card:hover::after { opacity: 1; }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+  }
+
+  /* ── INTRO SECTION ── */
+  .intro-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .intro-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .intro-stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface2);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .intro-stat:nth-child(2) { border-color: var(--accent2); }
+  .intro-stat:nth-child(3) { border-color: var(--accent3); }
+  .intro-stat:hover { transform: translateX(6px); }
+
+  .intro-stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    min-width: 70px;
+  }
+  .intro-stat-label { font-size: 0.85rem; color: var(--text-dim); }
+
+  /* ── REAL LIFE EXAMPLES ── */
+  .example-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 1.5px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .example-card:hover { background: var(--surface2); }
+
+  .example-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 4px;
+    padding: 4px 10px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .example-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.4rem;
+  }
+
+  .example-title { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+  .example-text  { font-size: 0.88rem; color: var(--text-dim); line-height: 1.75; }
+
+  /* ── CASE STUDY ── */
+  .case-study {
+    margin-top: 4rem;
+    border: 1px solid rgba(255,61,113,0.25);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .case-study-header {
+    background: rgba(255,61,113,0.08);
+    padding: 1.5rem 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255,61,113,0.2);
+  }
+  .case-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--accent2);
+    color: #000;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .case-study-header h3 { font-size: 1rem; font-weight: 700; color: var(--white); }
+
+  .case-study-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .case-col {
+    padding: 2rem 2.2rem;
+  }
+  .case-col:first-child { border-right: 1px solid rgba(255,61,113,0.15); }
+
+  .case-col h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .case-col p, .case-col li {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+  }
+  .case-col ul { padding-left: 1.2rem; }
+  .case-col li::marker { color: var(--accent2); }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: rgba(255,61,113,0.25);
+  }
+  .timeline li {
+    padding-left: 28px;
+    position: relative;
+    margin-bottom: 0;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: 3px; top: 8px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 8px rgba(255,61,113,0.5);
+  }
+
+  /* ── IMPORTANCE ── */
+  .importance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .imp-card {
+    background: var(--surface);
+    padding: 2.2rem 1.8rem;
+    text-align: center;
+    transition: background 0.25s;
+  }
+  .imp-card:hover { background: var(--surface2); }
+
+  .imp-icon {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(0,229,255,0.3));
+  }
+  .imp-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .imp-label { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .imp-text  { font-size: 0.82rem; color: var(--text-dim); line-height: 1.7; }
+
+  /* ── QUIZ ── */
+  .quiz-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem 2.2rem;
+  }
+
+  .quiz-q-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .quiz-q-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .quiz-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.85rem 1.4rem;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .quiz-btn:hover:not(:disabled) {
+    border-color: rgba(0,229,255,0.4);
+    color: var(--white);
+    transform: translateX(4px);
+  }
+  .quiz-btn.correct {
+    background: rgba(0,229,255,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .quiz-btn.wrong {
+    background: rgba(255,61,113,0.1);
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+  .quiz-btn:disabled { cursor: default; }
+
+  .quiz-feedback {
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    font-family: 'Space Mono', monospace;
+    min-height: 1.5rem;
+    letter-spacing: 0.03em;
+  }
+  .quiz-feedback.correct-msg { color: var(--accent); }
+  .quiz-feedback.wrong-msg   { color: var(--accent2); }
+
+  .quiz-score-wrap {
+    text-align: center;
+    padding: 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: none;
+  }
+  .quiz-score-wrap.visible { display: block; }
+
+  .score-big {
+    font-family: 'Space Mono', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    text-shadow: var(--glow);
+  }
+  .score-label { font-size: 1rem; color: var(--text-dim); margin-bottom: 1.5rem; }
+
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-left { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-dim); }
+  .footer-left span { color: var(--accent); }
+  .footer-right { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--text-dim); letter-spacing: 0.05em; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 768px) {
+    .intro-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .case-study-body { grid-template-columns: 1fr; }
+    .case-col:first-child { border-right: none; border-bottom: 1px solid rgba(255,61,113,0.15); }
+    .importance-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    header { padding: 100px 6% 60px; }
+    .section { padding: 70px 6%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ambient orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#"><span>//</span> AI_ETHICS</a>
+  <ul class="nav-links">
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#issues">Issues</a></li>
+    <li><a href="#examples">Examples</a></li>
+    <li><a href="#importance">Importance</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<header id="top">
+  <span class="hero-tag">// School Project — CS & Society</span>
+  <h1>The Ethics of<br/><em>Artificial Intelligence</em></h1>
+  <p class="hero-sub">AI is shaping every corner of our lives — from hiring decisions to healthcare. But who makes sure it's fair, safe, and trustworthy? That's where <strong>AI ethics</strong> comes in.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#intro">Explore ↓</a>
+    <a class="btn btn-outline" href="#quiz">Take the Quiz</a>
+  </div>
+  <div class="hero-scroll">SCROLL TO BEGIN</div>
+</header>
+
+<!-- ── SECTION 1: INTRODUCTION ── -->
+<section class="section" id="intro">
+  <p class="section-label">01 / Introduction</p>
+  <h2 class="section-title">What Is AI Ethics?</h2>
+  <p class="section-desc">AI ethics is a set of principles and values that guide how we design, deploy, and use artificial intelligence — so that it benefits everyone, not just a few.</p>
+
+  <div class="intro-layout reveal">
+    <div>
+      <p style="color:var(--text);line-height:1.9;margin-bottom:1.4rem;">
+        Imagine asking an AI to review job applications. If that AI was trained on biased data — say, mostly male candidates in tech — it might unfairly reject women. That's not a bug in the code. It's an <strong style="color:var(--white)">ethics problem</strong>.
+      </p>
+      <p style="color:var(--text);line-height:1.9;margin-bottom:1.4rem;">
+        AI ethics asks us to think carefully before building systems that affect human lives. It covers questions like: Is this AI fair? Does it protect people's privacy? Who is accountable when it makes mistakes?
+      </p>
+      <p style="color:var(--text-dim);line-height:1.9;font-size:0.92rem;">
+        As AI becomes more powerful, these questions matter more than ever. Governments, companies, and everyday people all have a role to play.
+      </p>
+    </div>
+
+    <div class="intro-visual">
+      <div class="intro-stat">
+        <span class="intro-stat-num">77%</span>
+        <span class="intro-stat-label">of consumers worry about AI misuse in everyday applications</span>
+      </div>
+      <div class="intro-stat">
+        <span class="intro-stat-num">40+</span>
+        <span class="intro-stat-label">countries have introduced AI ethics guidelines or legislation</span>
+      </div>
+      <div class="intro-stat">
+        <span class="intro-stat-num">$15T</span>
+        <span class="intro-stat-label">estimated AI contribution to global economy by 2030</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 2: KEY ISSUES ── -->
+<section class="section" id="issues">
+  <p class="section-label">02 / Key Ethical Issues</p>
+  <h2 class="section-title">Four Big Problems We<br/>Need to Solve</h2>
+  <p class="section-desc">These are the most pressing ethical challenges that come with widespread AI adoption.</p>
+
+  <div class="card-grid reveal">
+    <div class="card">
+      <span class="card-icon">⚖️</span>
+      <p class="card-title">Algorithmic Bias</p>
+      <p class="card-text">AI learns from human-generated data — and humans have biases. When biased data trains an AI, that bias gets baked into every decision the system makes, often at massive scale and speed.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔒</span>
+      <p class="card-title">Privacy &amp; Surveillance</p>
+      <p class="card-text">Facial recognition, behavioral tracking, and data harvesting let AI systems monitor people constantly. Without strong rules, this power can easily be misused by governments or corporations.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤖</span>
+      <p class="card-title">Job Displacement</p>
+      <p class="card-text">Automation is reshaping the economy. While AI creates new roles, millions of workers in manufacturing, transport, and services face displacement — raising urgent questions about social safety nets.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛡️</span>
+      <p class="card-title">Accountability &amp; Responsibility</p>
+      <p class="card-text">When an AI system makes a harmful decision — who is responsible? The company that built it? The one that deployed it? Or the AI itself? Current law has few clear answers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 3: REAL-LIFE EXAMPLES ── -->
+<section class="section" id="examples">
+  <p class="section-label">03 / Real-Life Examples</p>
+  <h2 class="section-title">AI Ethics in the<br/>Real World</h2>
+  <p class="section-desc">These aren't hypothetical — they've already happened, affecting real people.</p>
+
+  <div class="reveal">
+    <div class="example-card">
+      <span class="example-num">EX-01</span>
+      <div>
+        <p class="example-tag">Bias</p>
+        <p class="example-title">Amazon's Biased Hiring AI (2018)</p>
+        <p class="example-text">Amazon built an AI tool to review job resumes. It was trained on 10 years of applications — mostly from men. The model learned to downgrade resumes that included the word "women's" (as in women's chess club) and penalised graduates of all-women's colleges. Amazon scrapped it when they realised it was actively discriminating against female candidates.</p>
+      </div>
+    </div>
+    <div class="example-card">
+      <span class="example-num">EX-02</span>
+      <div>
+        <p class="example-tag">Privacy</p>
+        <p class="example-title">Clearview AI's Facial Recognition Controversy</p>
+        <p class="example-text">Clearview AI scraped over 3 billion photos from social media without consent and sold access to its facial recognition database to law enforcement agencies around the world. Courts in multiple countries ruled it violated privacy laws, and it was banned across the EU and parts of Canada — but not before the data was already in use.</p>
+      </div>
+    </div>
+    <div class="example-card">
+      <span class="example-num">EX-03</span>
+      <div>
+        <p class="example-tag">Accountability</p>
+        <p class="example-title">Tesla Autopilot Fatalities</p>
+        <p class="example-text">Multiple deaths have occurred when Tesla's Autopilot failed to correctly identify obstacles. Legal battles have raised a fundamental question: when a self-driving AI causes a fatal crash, is it the driver's fault for trusting it, the company's for overstating its capabilities, or the regulator's for allowing it on roads?</p>
+      </div>
+    </div>
+    <div class="example-card">
+      <span class="example-num">EX-04</span>
+      <div>
+        <p class="example-tag">Misinformation</p>
+        <p class="example-title">Deepfakes &amp; AI-Generated Disinformation</p>
+        <p class="example-text">During multiple recent elections, AI-generated audio and video clips of politicians saying things they never said were circulated widely. These deepfakes — virtually indistinguishable from real footage — have led to calls for new laws, AI content labelling standards, and digital literacy education.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY -->
+  <div class="case-study reveal">
+    <div class="case-study-header">
+      <span class="case-badge">Deep Dive</span>
+      <h3>Case Study: COMPAS — The Algorithm That Decided Who Goes to Prison</h3>
+    </div>
+    <div class="case-study-body">
+      <div class="case-col">
+        <h4>Background</h4>
+        <p>COMPAS (Correctional Offender Management Profiling for Alternative Sanctions) is an AI tool used by US courts to predict the likelihood that a defendant will re-offend. The software was used to inform decisions about bail, parole, and sentencing — decisions that could mean years of extra incarceration.</p>
+        <p style="margin-top:1rem;">In 2016, investigative outlet ProPublica published a landmark analysis of COMPAS scores in Broward County, Florida, comparing predictions against actual re-offending rates over two years.</p>
+        <h4 style="margin-top:1.5rem;">What They Found</h4>
+        <ul>
+          <li>The algorithm was nearly twice as likely to falsely flag Black defendants as future criminals compared to white defendants</li>
+          <li>White defendants were more often mislabelled as low-risk when they went on to re-offend</li>
+          <li>Overall accuracy was only around 65% — barely better than flipping a coin</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h4>Why It Happened</h4>
+        <p>COMPAS used factors like "neighbourhood crime rates" and "family criminal history" — variables that correlate strongly with race due to historical socioeconomic inequality. The AI wasn't explicitly given race as an input, but it learned race indirectly through these proxies.</p>
+        <h4 style="margin-top:1.5rem;">Timeline of Events</h4>
+        <ul class="timeline">
+          <li>1998 — COMPAS first deployed in US courts</li>
+          <li>2013 — Adoption spreads to 9+ states</li>
+          <li>2016 — ProPublica publishes bias analysis</li>
+          <li>2017 — Wisconsin Supreme Court rules COMPAS use is constitutional but must be used with caution</li>
+          <li>2019 — Northpointe (maker) rebrands, controversy continues</li>
+          <li>2023 — Several states begin reviewing or limiting algorithmic sentencing tools</li>
+        </ul>
+        <p style="margin-top:1rem;"><strong style="color:var(--accent2)">Lesson:</strong> An AI system that affects human freedom must be transparent, auditable, and regularly tested for bias — not just deployed and trusted blindly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 4: IMPORTANCE ── -->
+<section class="section" id="importance">
+  <p class="section-label">04 / Why It Matters</p>
+  <h2 class="section-title">Why AI Ethics Is<br/>More Urgent Than Ever</h2>
+  <p class="section-desc">AI is no longer science fiction. It's in hospitals, courtrooms, schools, and our phones — and the stakes have never been higher.</p>
+
+  <div class="importance-grid reveal">
+    <div class="imp-card">
+      <span class="imp-icon">🏥</span>
+      <span class="imp-num">90%</span>
+      <p class="imp-label">of hospitals are adopting AI diagnostics</p>
+      <p class="imp-text">When AI recommends treatment, errors aren't just inconvenient — they can be life-threatening. Ethical AI design can save lives.</p>
+    </div>
+    <div class="imp-card">
+      <span class="imp-icon">⚖️</span>
+      <span class="imp-num">1 in 3</span>
+      <p class="imp-label">hiring decisions now involve AI screening</p>
+      <p class="imp-text">Biased hiring algorithms can systematically exclude qualified candidates, deepening inequality across entire industries.</p>
+    </div>
+    <div class="imp-card">
+      <span class="imp-icon">🌍</span>
+      <span class="imp-num">4B+</span>
+      <p class="imp-label">people affected by AI-driven content feeds</p>
+      <p class="imp-text">Recommendation algorithms shape what billions of people see, believe, and feel — with massive implications for democracy and mental health.</p>
+    </div>
+    <div class="imp-card">
+      <span class="imp-icon">🔑</span>
+      <span class="imp-label">Transparency</span>
+      <p class="imp-text" style="margin-top:0.3rem;">People have the right to know when AI is making decisions about them — and why. "Black box" systems undermine trust and accountability.</p>
+    </div>
+    <div class="imp-card">
+      <span class="imp-icon">🌱</span>
+      <span class="imp-label">Fairness</span>
+      <p class="imp-text" style="margin-top:0.3rem;">Ethical AI must work equally well for everyone — regardless of race, gender, disability, or economic background. Anything less is discrimination at scale.</p>
+    </div>
+    <div class="imp-card">
+      <span class="imp-icon">🧭</span>
+      <span class="imp-label">Human Oversight</span>
+      <p class="imp-text" style="margin-top:0.3rem;">No matter how smart AI gets, humans must remain in the loop for high-stakes decisions. Automation without oversight is a recipe for unchecked power.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 5: QUIZ ── -->
+<section class="section" id="quiz">
+  <p class="section-label">05 / Test Your Knowledge</p>
+  <h2 class="section-title">AI Ethics Quiz</h2>
+  <p class="section-desc">Four questions. No tricks. See how much you've learned about the ethics of artificial intelligence.</p>
+
+  <div class="quiz-wrap" id="quizWrap">
+
+    <!-- Q1 -->
+    <div class="quiz-card reveal" id="q1">
+      <p class="quiz-q-num">Question 01 / 04</p>
+      <p class="quiz-q-text">Amazon's AI hiring tool was scrapped in 2018 because it was found to be unfairly biased against which group?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'q1',false)">Older candidates (over 50)</button>
+        <button class="quiz-btn" onclick="answer(this,'q1',true)">Women</button>
+        <button class="quiz-btn" onclick="answer(this,'q1',false)">Non-native English speakers</button>
+        <button class="quiz-btn" onclick="answer(this,'q1',false)">Candidates without university degrees</button>
+      </div>
+      <p class="quiz-feedback" id="q1-fb"></p>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-card reveal" id="q2">
+      <p class="quiz-q-num">Question 02 / 04</p>
+      <p class="quiz-q-text">COMPAS is an AI tool used in the US criminal justice system. What does it try to predict?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'q2',false)">Whether a suspect committed the crime</button>
+        <button class="quiz-btn" onclick="answer(this,'q2',false)">The length of a prison sentence</button>
+        <button class="quiz-btn" onclick="answer(this,'q2',true)">The likelihood of a defendant re-offending</button>
+        <button class="quiz-btn" onclick="answer(this,'q2',false)">The cost of incarceration</button>
+      </div>
+      <p class="quiz-feedback" id="q2-fb"></p>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-card reveal" id="q3">
+      <p class="quiz-q-num">Question 03 / 04</p>
+      <p class="quiz-q-text">Which of the following best describes "algorithmic bias"?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'q3',false)">When a computer makes a calculation error</button>
+        <button class="quiz-btn" onclick="answer(this,'q3',true)">When an AI system produces systematically unfair outcomes due to flawed training data or design</button>
+        <button class="quiz-btn" onclick="answer(this,'q3',false)">When programmers intentionally write discriminatory code</button>
+        <button class="quiz-btn" onclick="answer(this,'q3',false)">When an AI refuses to process certain types of input</button>
+      </div>
+      <p class="quiz-feedback" id="q3-fb"></p>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-card reveal" id="q4">
+      <p class="quiz-q-num">Question 04 / 04</p>
+      <p class="quiz-q-text">Clearview AI faced bans in multiple countries primarily because of concerns about what?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'q4',false)">The high cost of its software licences</button>
+        <button class="quiz-btn" onclick="answer(this,'q4',false)">Its poor accuracy in identifying faces</button>
+        <button class="quiz-btn" onclick="answer(this,'q4',true)">Scraping billions of photos without consent and violating privacy rights</button>
+        <button class="quiz-btn" onclick="answer(this,'q4',false)">Failing to pay taxes in foreign countries</button>
+      </div>
+      <p class="quiz-feedback" id="q4-fb"></p>
+    </div>
+
+  </div>
+
+  <!-- Score -->
+  <div class="quiz-score-wrap reveal" id="scoreWrap">
+    <span class="score-big" id="scoreNum">0/4</span>
+    <p class="score-label" id="scoreTxt">Let's see how you did...</p>
+    <br/>
+    <button class="reset-btn" onclick="resetQuiz()">↺ Retry Quiz</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-left">
+    <span>// AI Ethics Awareness</span> — School Project<br/>
+    Student: <span>[Your Name Here]</span> · Class: [Your Class]
+  </div>
+  <div class="footer-right">
+    Built with HTML · CSS · JavaScript<br/>
+    © 2025 — All rights reserved
+  </div>
+</footer>
+
+<script>
+  /* ── Scroll reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } }),
+    { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+  );
+  reveals.forEach(el => observer.observe(el));
+
+  /* ── Quiz logic ── */
+  const state = { answers: {}, total: 4 };
+  const messages = {
+    correct: [
+      "✓ Correct! Well done.",
+      "✓ Spot on. You've been paying attention.",
+      "✓ That's right! Great thinking.",
+      "✓ Exactly correct. Impressive."
+    ],
+    wrong: [
+      "✗ Not quite — try reading that section again.",
+      "✗ That's not it. The answer might surprise you.",
+      "✗ Incorrect, but now you know.",
+      "✗ Wrong answer — check the case study for a hint."
+    ]
+  };
+
+  function answer(btn, qId, isCorrect) {
+    if (state.answers[qId] !== undefined) return;
+    state.answers[qId] = isCorrect;
+
+    const card = document.getElementById(qId);
+    const btns = card.querySelectorAll('.quiz-btn');
+    const fb   = document.getElementById(qId + '-fb');
+    const idx  = Object.keys(state.answers).length - 1;
+
+    btns.forEach(b => { b.disabled = true; });
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    if (!isCorrect) {
+      btns.forEach(b => {
+        if (b.onclick.toString().includes('true')) b.classList.add('correct');
+      });
+    }
+
+    fb.textContent = isCorrect ? messages.correct[idx % 4] : messages.wrong[idx % 4];
+    fb.className = 'quiz-feedback ' + (isCorrect ? 'correct-msg' : 'wrong-msg');
+
+    if (Object.keys(state.answers).length === state.total) {
+      setTimeout(showScore, 600);
+    }
+  }
+
+  function showScore() {
+    const correct = Object.values(state.answers).filter(Boolean).length;
+    const scoreWrap = document.getElementById('scoreWrap');
+    const scoreNum  = document.getElementById('scoreNum');
+    const scoreTxt  = document.getElementById('scoreTxt');
+
+    scoreNum.textContent = correct + '/' + state.total;
+    const msgs = [
+      "Keep exploring — AI ethics is important to understand.",
+      "A solid start! There's always more to learn.",
+      "Great job! You have a strong grasp of the key ideas.",
+      "Perfect score! You're ready to advocate for ethical AI."
+    ];
+    scoreTxt.textContent = msgs[correct] || msgs[0];
+    scoreWrap.classList.add('visible');
+    scoreWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetQuiz() {
+    state.answers = {};
+    document.getElementById('scoreWrap').classList.remove('visible');
+
+    ['q1','q2','q3','q4'].forEach(qId => {
+      const card = document.getElementById(qId);
+      card.querySelectorAll('.quiz-btn').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('correct', 'wrong');
+      });
+      document.getElementById(qId + '-fb').textContent = '';
+      document.getElementById(qId + '-fb').className = 'quiz-feedback';
+    });
+
+    document.getElementById('q1').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+</body>
+</html>
